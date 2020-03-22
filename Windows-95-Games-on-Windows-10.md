@@ -25,3 +25,10 @@
       <select option from CLI>
       <enter 'c' for drive to install to>
     ```
+1. Install Oregon Trail 2
+    1. Copy the `DATA` folder to the `c:\games\oregon_trail_2` directory
+    1. Modify `OREGONII.ini`
+        * Set the path to the DATA folder: `rsrcpath=c:\games\oregon_trail_2\DATA`
+    1. Run OTII32.EXE
+        * Opens in a black screen, just change focus with `ALT+TAB` and then go back to the window and it will run properly
+        * May be able to configure compatibility mode to prevent this issue... not repeatable
