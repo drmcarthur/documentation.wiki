@@ -7,7 +7,7 @@
 ## Download and Install mod0Umleitung DNS Server
 1. Download `Installer` from [here](https://modzero.github.io/mod0Umleitung/)
 1. Run `setup_mod0Umleitung_gui.msi`
-1. Double-click the new shortcut for `mod0Umleitun` on the Desktop
+1. Double-click the new shortcut for `mod0Umleitung` on the Desktop
 1. Click `Start Server` to verify no errors
     * Make sure there are no errors and `Running` is displayed in green at top left
 1. Click `Stop Server`
@@ -18,7 +18,6 @@
 1. Run `run.bat`
 1. If see error: `'java' is not recognized as an internal or external command, operable program or batch file.`
     1. [Download and install Java SDK](https://www.oracle.com/java/technologies/javase-jdk14-downloads.html)
-    1. Restart computer upon completion of installer?
     1. In Start menu, search `Environment Variables`
     1. Click `Edit the system environment variables`
     1. In `System Properties` window, select `Advanced` tab
