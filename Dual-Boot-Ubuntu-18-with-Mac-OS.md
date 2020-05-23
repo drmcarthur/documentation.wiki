@@ -4,6 +4,7 @@
 #### References
 * [macOS Recovery Instructions](https://support.apple.com/en-us/HT204904)
 * [Setting up dual boot Ubuntu/Mac](https://www.lifewire.com/dual-boot-linux-and-mac-os-4125733)
+* [Dual boot setup w/swap instructions](https://www.maketecheasier.com/install-dual-boot-ubuntu-mac/)
 
 1. Reboot in Recovery mode
     * CMD+OPTION+R
