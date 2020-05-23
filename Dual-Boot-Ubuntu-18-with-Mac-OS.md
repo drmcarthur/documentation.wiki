@@ -15,3 +15,22 @@
         * This will automatically be changed to APFS for newer OS installs
 1. Quit Disk Utility
 1. Select reInstall MacOS and follow all prompts to install latest OS
+
+## Install Ubuntu 18.04
+#### References
+* [Dual boot instructions w/Ubuntu Swap instructions](https://www.maketecheasier.com/install-dual-boot-ubuntu-mac/)
+* [Fix boot order if Ubuntu loads automatically](https://www.rodsbooks.com/refind/bootcoup.html#efibootmgr)
+
+1. Use Etcher to make bootable USB from latest Ubuntu 18.04 .iso file
+1. Install rEFInd from SourceForge
+    * Must first disable SIP in recovery mode (reboot with CMD+R)
+    * Open terminal and type: `csrutil disable`
+1. Reboot with `reboot`
+1. Open the downloaded rEFInd folder and run `refine-install` in a terminal
+1. Insert bootable Ubuntu 18 USB
+1. Restart Mac and it should open into rEFInd boot manager
+1. Select the Ubuntu option
+1. Follow instructions to install Ubuntu (including a swap partition of ~4GB)
+1. Restart and fix boot order using reference above
+1. Update Ubuntu: `sudo apt update && sudo apt full-upgrade`
+
