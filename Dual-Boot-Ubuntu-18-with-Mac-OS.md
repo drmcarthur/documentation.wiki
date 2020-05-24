@@ -34,3 +34,11 @@
 1. Restart and fix boot order using reference above
 1. Update Ubuntu: `sudo apt update && sudo apt full-upgrade`
 
+## Configure rEFInd
+* [Reference](https://www.rodsbooks.com/refind/configfile.html)
+
+1. Set default OS
+    * Locate `refind.conf`
+    * See [here](https://askubuntu.com/questions/468483/where-can-i-find-the-refind-conf-configuration-file)
+    * Set `timeout -1` (for immediate boot to default, which is previous OS)
+        * Hold any key at startup to bring up rEFInd boot manager
