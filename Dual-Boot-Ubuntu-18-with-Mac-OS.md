@@ -41,4 +41,7 @@
     * Locate `refind.conf`
     * See [here](https://askubuntu.com/questions/468483/where-can-i-find-the-refind-conf-configuration-file)
     * Set `timeout -1` (for immediate boot to default, which is previous OS)
-        * Hold any key at startup to bring up rEFInd boot manager
+    * `default_selection` sets default OS to boot (use string under icon for this param)
+        * Default behavior is `+` which loads whichever OS was last loaded
+1. At boot, hold `g` to load Ubuntu (Grub), or `m` to load macOS
+1. Hold any other key at startup (e.g. `a`) to bring up rEFInd boot manager
