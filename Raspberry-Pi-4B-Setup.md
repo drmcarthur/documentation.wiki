@@ -24,4 +24,21 @@
 1. After the installation is complete and the Raspberry Pi reboots, follow the prompts to set up the language, time zone, etc.
 1. Follow the prompts to install the latest software updates (takes about 15 minutes)
 
+## Troubleshooting
+* No Audio
+    * Right click the Speaker icon in the top right corner and select `Analog`
+* Connect to hidden WiFi on Raspberry Pi OS
+    * [Reference](https://www.raspberrypi.org/forums/viewtopic.php?t=250588)
+    1. Edit `/etc/wpa_supplicant/wpa_supplicant.conf`
+        * Add `scan_ssid=1` under `network`
+        * e.g. 
+        ```bash
+        network={
+            ssid="your hidden SSID"
+            scan_ssid=1
+            psk="your password"
+            key_mgmt=WPA-PSK
+        }
+        ```
+
 ## Install Ubuntu 18.04 LTS (Boot from USB)
