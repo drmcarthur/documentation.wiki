@@ -27,6 +27,11 @@
 ## Troubleshooting
 * No Audio
     * Right click the Speaker icon in the top right corner and select `Analog`
+* Blank monitor
+    * Hold shift at startup for Recover mode
+    * Click `Edit config (e)`
+    * Modify config.txt as follows:
+        * Uncomment `config_hdmi_boost=4`
 * Connect to hidden WiFi on Raspberry Pi OS
     * [Reference](https://www.raspberrypi.org/forums/viewtopic.php?t=250588)
     1. Edit `/etc/wpa_supplicant/wpa_supplicant.conf`
@@ -41,4 +46,40 @@
         }
         ```
 
-## Install Ubuntu 18.04 LTS (Boot from USB)
+## Configure Boot from USB Mass Storage Device (MSD)
+* [Reference](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md#usbmassstorageboot)
+    * Scroll down to `USB Mass Storage` section
+### Update the Bootloader
+1. Boot into a standard Raspberry Pi OS install (on SD card)
+1. Modify `/etc/default/rpi-eeprom-update` (need `sudo`)
+    * Change `FIRMWARE_RELEASE_STATUS="critical"` to `..."stable"`
+1. Install the stable version of the bootloader and enable USB boot
+    * `sudo rpi-eeprom-update -d -f /lib/firmware/raspberrypi/bootloader/stable/pieeprom-2020-06-15.bin`
+1. Reboot: `sudo shutdown -r now`
+1. Check the bootloader version and config:
+    ```bash
+    vcgencmd bootloader_version 
+    vcgencmd bootloader_config
+    ```
+    * NOTE: `BOOT_ORDER=0xf41` means try booting from SD, then USB, repeat indefinitely
+
+### Create a bootable USB drive w/Ubuntu 18.04
+1. Download Ubuntu Mate for Raspberry Pi 4 from [here](https://ubuntu-mate.org/download/arm64/bionic/)
+    * [Direct download](https://ubuntu-mate.org/raspberry-pi/ubuntu-mate-18.04.2-beta1-desktop-arm64+raspi3-ext4.img.xz)
+1. Flash it onto a blank USB device with Etcher
+1. Update the GPU firmware
+    * OPTION 1:
+        * Boot into Raspberry Pi OS
+        * Run `sudo apt update`, `sudo apt full-upgrade`, and then `sudo rpi-update` to update the firmware on the SD card install
+        * Copy the `*.elf` and `*.dat` files from `/boot` into the `system-boot` partition on the bootable USB drive
+            ```bash
+            cd /boot
+            sudo cp *.elf /media/pi/system-boot
+            sudo cp *.dat /media/pi/system-boot
+            ````
+            * NOTE: From this point on, `sudo rpi-update` can be used from within the OS on the USB boot device.
+    * OPTION 2:
+        * Copy the `*.elf` and `*.dat` files from the [Raspberry Pi Firmware Github](https://github.com/raspberrypi/firmware/tree/master/boot)
+1. Shutdown (`sudo poweroff`)
+1. Remove SD card, and insert bootable USB w/Ubuntu image
+1. Power on and boot from USB
