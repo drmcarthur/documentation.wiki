@@ -70,25 +70,32 @@
         * Select a screensaver to use and set the desired idle time
 1. Install the Chromium browser: `sudo apt install chromium-browser`
 1. Install Kate code editor: `sudo apt install kate`
+1. Install hardinfo to monitor hardware: `sudo apt install hardinfo`
 1. To pin applications in upper panel, drag icon from applications menu
 1. Update Terminal settings: infinite scrollback; background transparency
 
 ## Overclocking
 * [Reference](https://magpi.raspberrypi.org/articles/how-to-overclock-raspberry-pi-4)
+* [Very thorough analysis of different speeds and temperatures](https://qengineering.eu/overclocking-the-raspberry-pi-4.html)
 1. Check the current CPU speed
     * One time: `vcgencmd measure_clock arm`
     * Monitor: `watch -n 1 vcgencmd measure_clock arm`
-1. Raspberry Pi OS:
-    1. Set the desired frequency and voltage in config.txt: `sudo nano /boot/config.txt`
-        * For example, 1.75 GHz can be achieved with:
+1. Determine the desired over-voltage and frequency settings:
+    * For example, 1.75 GHz can be achieved with:
             * `over_voltage=2`
             * `arm_freq=1750`
+        * 1.9 GHz (Recommended based on analysis linked above...keeps power consumption < 10 W)
+            * `over_voltage=4`
+            * `arm_freq=1900`
         * 2.0 GHz with:
             * `over_voltage=6`
             * `arm_freq=2000`
+1. Raspberry Pi OS:
+    1. Set the desired frequency and voltage in config.txt: `sudo nano /boot/config.txt`
     1. Reboot for changes to take effect: `sudo reboot`
 1. Ubuntu 20:
     * Set the desired frequency and voltage as above, except in `/boot/usercfg.txt`
+        * While Ubuntu is running, the file is in `/boot/firmware/usercf.txt`
 
 ## Troubleshooting
 * No Audio
