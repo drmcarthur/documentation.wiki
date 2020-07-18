@@ -49,7 +49,16 @@
 1. When prompted, select `lightdm` instead of `gdm3` for Display Manager
 1. Wait for install to complete (total desktop install takes about 45 minutes)
 1. `sudo reboot`
+1. At the login screen, click the Ubuntu logo and select `MATE` desktop environment
+1. Log in
+1. The display tends to crash if the Raspberry Pi goes to sleep or blanks the display, so disable these settings:
+    * Go to `Menu` -> `Preferences` -> `Power Management`
+    * Set `Put display to sleep when inactive for: Never`
+    * Set `Put computer to sleep when inactive for: Never`
+    * Go to `Menu` -> `Preferences` -> `Screensaver`
+        * Select a screensaver to use and set the desired idle time
 1. Install the Chromium browser: `sudo apt install chromium-browser`
+1. Install Kate code editor: `sudo apt install kate`
 1. To pin applications in upper panel, drag icon from applications menu
 1. Update Terminal settings: infinite scrollback; background transparency
 
