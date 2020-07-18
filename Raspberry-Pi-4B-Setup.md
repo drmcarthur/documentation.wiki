@@ -78,14 +78,17 @@
 1. Check the current CPU speed
     * One time: `vcgencmd measure_clock arm`
     * Monitor: `watch -n 1 vcgencmd measure_clock arm`
-1. Set the desired frequency and voltage in config.txt: `sudo nano /boot/config.txt`
-    * For example, 1.75 GHz can be achieved with:
-        * `over_voltage=2`
-        * `arm_freq=1750`
-    * 2.0 GHz with:
-        * `over_voltage=6`
-        * `arm_freq=2000`
-1. Reboot for changes to take effect: `sudo reboot`
+1. Raspberry Pi OS:
+    1. Set the desired frequency and voltage in config.txt: `sudo nano /boot/config.txt`
+        * For example, 1.75 GHz can be achieved with:
+            * `over_voltage=2`
+            * `arm_freq=1750`
+        * 2.0 GHz with:
+            * `over_voltage=6`
+            * `arm_freq=2000`
+    1. Reboot for changes to take effect: `sudo reboot`
+1. Ubuntu 20:
+    * Set the desired frequency and voltage as above, except in `/boot/usercfg.txt`
 
 ## Troubleshooting
 * No Audio
