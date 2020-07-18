@@ -31,13 +31,20 @@
 1. Select `Erase` under Operating System (to Format SD card as FAT32)
     * If interested, run [Blackmagic Disk Speed Test](https://apps.apple.com/us/app/blackmagic-disk-speed-test/id425264550?mt=12) to see how fast SD card Read/Write is
 1. After formatting, Select the desired operating system in the `Operating System` dropdown
+    * NOTE: For some reason, installing Raspberry Pi OS from the imager results in constant crashing... see [alternate method below](#raspberry-pi-os)
 1. Select the SD card, then click `Write`
 1. Remove SD card and insert it into Raspberry Pi
 1. Power on and follow any on-screen instructions
     * NOTE: Make sure Ethernet is plugged in to Raspberry Pi for initial setup
 1. See below for instructions depending on OS
  
-### Raspberry Pi OS
+### Raspberry Pi OS (supports Adobe Flash in Chromium browser)
+1. Download the OS image from [here](https://www.raspberrypi.org/downloads/raspberry-pi-os/)
+    * [Raspberry Pi OS (32-bit) with desktop and recommended software](https://downloads.raspberrypi.org/raspios_full_armhf_latest)
+1. Erase/Format SD card as FAT32 with Disk Utility (Mac)
+1. Use Etcher to write OS image onto SD card
+1. Power on and follow on-screen setup instructions
+    * Note the audio fixes under [Troubleshooting](#troubleshooting) below
 
 ### Ubuntu 20.04 LTS
 * [Reference](https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview)
@@ -68,12 +75,14 @@
 * Crackly Audio
     * Turn down volume *in the software* (apparently high volume settings attempt to use hardware amplification on Raspberry Pi which is not great)
 * `Waiting for cache lock: Could not get lock /var/lib/dpkg/lock...` error message
-    * `sudo rm /var/lib/dpkg/lock-frontend` (or `.../dpkg/lock` depending on error message)
+    * This is most likely due to unattended-upgrades. Wait for this process to finish before proceeding...
+    * DO NOT use: `sudo rm /var/lib/dpkg/lock-frontend` (or `.../dpkg/lock`) as this may crash the system
 * Blank monitor after startup (NOOBS)
     * Hold shift at startup for Recover mode
     * Click `Edit config (e)`
     * Modify config.txt as follows:
         * Uncomment `config_hdmi_boost=4`
+        * UPDATE: Apparently the above line is ignored by Raspberry Pi 4 ([see here](https://www.raspberrypi.org/documentation/configuration/config-txt/video.md))
 * Connect to hidden WiFi on Raspberry Pi OS
     * [Reference](https://www.raspberrypi.org/forums/viewtopic.php?t=250588)
     1. Edit `/etc/wpa_supplicant/wpa_supplicant.conf`
