@@ -11,7 +11,7 @@
 * [Raspberry Pi 4 Getting Started](https://www.youtube.com/watch?v=BpJCAafw2qE)
     * [Crosstalk solutions blog](https://crosstalksolutions.com/getting-started-with-raspberry-pi-4/)
 
-## Install Raspberry Pi OS (SD card)
+## Install Raspberry Pi OS w/NOOBS (SD card)
 1. Download NOOBS (New-Out-Of-the-Box Software) from [here](https://www.raspberrypi.org/downloads/raspberry-pi-os/)
 1. Unzip the files and navigate to the NOOBS folder (e.g. `https://www.raspberrypi.org/downloads/noobs/`)
 1. Copy all of the contents onto a micro SD card (FAT32 format)
@@ -23,6 +23,34 @@
     * The install process takes less than 10 minutes (~ 8 min.)
 1. After the installation is complete and the Raspberry Pi reboots, follow the prompts to set up the language, time zone, etc.
 1. Follow the prompts to install the latest software updates (takes about 15 minutes)
+
+## Install Raspberry Pi OS or Ubuntu 20.04 LTS w/Raspberry Pi Imager
+1. Install Raspberry Pi Imager from [raspberrypi.org/downloads](https://www.raspberrypi.org/downloads/)
+    * [Raspberry Pi Imager for macOS](https://downloads.raspberrypi.org/imager/imager.dmg)
+1. Start Raspberry Pi Imager and Insert SD card
+1. Select `Erase` under Operating System (to Format SD card as FAT32)
+    * If interested, run [Blackmagic Disk Speed Test](https://apps.apple.com/us/app/blackmagic-disk-speed-test/id425264550?mt=12) to see how fast SD card Read/Write is
+1. After formatting, Select the desired operating system in the `Operating System` dropdown
+1. Select the SD card, then click `Write`
+1. Remove SD card and insert it into Raspberry Pi
+1. Power on and follow any on-screen instructions
+    * NOTE: Make sure Ethernet is plugged in to Raspberry Pi for initial setup
+1. See below for instructions depending on OS
+ 
+### Raspberry Pi OS
+
+### Ubuntu 20.04 LTS
+* [Reference](https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview)
+1. Log in with the default username and password: `ubuntu | ubuntu`
+1. `sudo apt update`, then `sudo apt full-upgrade`
+1. Install MATE desktop: `sudo apt install ubuntu-mate-desktop`
+    * [Release notes for Ubuntu MATE 20.04](https://ubuntu-mate.org/blog/ubuntu-mate-focal-fossa-release-notes/)
+1. When prompted, select `lightdm` instead of `gdm3` for Display Manager
+1. Wait for install to complete (total desktop install takes about 45 minutes)
+1. `sudo reboot`
+1. Install the Chromium browser: `sudo apt install chromium-browser`
+1. To pin applications in upper panel, drag icon from applications menu
+1. Update Terminal settings: infinite scrollback; background transparency
 
 ## Troubleshooting
 * No Audio
