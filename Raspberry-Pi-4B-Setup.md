@@ -25,6 +25,7 @@
 1. Follow the prompts to install the latest software updates (takes about 15 minutes)
 
 ## Install Raspberry Pi OS or Ubuntu 20.04 LTS w/Raspberry Pi Imager
+**UPDATE: DO NOT USE... OS installations always failed with crashes when using Raspberry Pi Imager... use Etcher instead**
 1. Install Raspberry Pi Imager from [raspberrypi.org/downloads](https://www.raspberrypi.org/downloads/)
     * [Raspberry Pi Imager for macOS](https://downloads.raspberrypi.org/imager/imager.dmg)
 1. Start Raspberry Pi Imager and Insert SD card
@@ -38,7 +39,7 @@
     * NOTE: Make sure Ethernet is plugged in to Raspberry Pi for initial setup
 1. See below for instructions depending on OS
  
-### Raspberry Pi OS (supports Adobe Flash in Chromium browser)
+## Install Raspberry Pi OS using Etcher (supports Adobe Flash in Chromium browser)
 1. Download the OS image from [here](https://www.raspberrypi.org/downloads/raspberry-pi-os/)
     * [Raspberry Pi OS (32-bit) with desktop and recommended software](https://downloads.raspberrypi.org/raspios_full_armhf_latest)
 1. Erase/Format SD card as FAT32 with Disk Utility (Mac)
@@ -46,8 +47,11 @@
 1. Power on and follow on-screen setup instructions
     * Note the audio fixes under [Troubleshooting](#troubleshooting) below
 
-### Ubuntu 20.04 LTS
+## Install Ubuntu 20.04 LTS using Etcher
 * [Reference](https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview)
+1. Download OS image from [here](https://ubuntu.com/download/raspberry-pi): [Ubuntu 20.04 LTS (64-bit RPi version)](https://ubuntu.com/download/raspberry-pi/thank-you?version=20.04&architecture=arm64+raspi)
+1. Erase/Format SD card as FAT32 with Disk Utility (Mac)
+1. Use Etcher to write OS image onto SD card
 1. Log in with the default username and password: `ubuntu | ubuntu`
 1. `sudo apt update`, then `sudo apt full-upgrade` (takes ~ 8 min.)
     * NOTE: If get error about: `Waiting for cache lock: Could not get lock...` it is most likely due to unattended upgrades...e.g. python3 installs. Wait for these upgrades to finish before continuing
