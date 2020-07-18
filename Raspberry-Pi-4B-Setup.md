@@ -55,7 +55,11 @@
 ## Troubleshooting
 * No Audio
     * Right click the Speaker icon in the top right corner and select `Analog`
-* Blank monitor
+* Crackly Audio
+    * Turn down volume *in the software* (apparently high volume settings attempt to use hardware amplification on Raspberry Pi which is not great)
+* `Waiting for cache lock: Could not get lock /var/lib/dpkg/lock...` error message
+    * `sudo rm /var/lib/dpkg/lock-frontend` (or `.../dpkg/lock` depending on error message)
+* Blank monitor after startup (NOOBS)
     * Hold shift at startup for Recover mode
     * Click `Edit config (e)`
     * Modify config.txt as follows:
