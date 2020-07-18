@@ -42,10 +42,10 @@
 ### Ubuntu 20.04 LTS
 * [Reference](https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview)
 1. Log in with the default username and password: `ubuntu | ubuntu`
-1. `sudo apt update`, then `sudo apt full-upgrade`
-1. Install MATE desktop: `sudo apt install ubuntu-mate-desktop`
+1. `sudo apt update`, then `sudo apt full-upgrade` (takes ~ 8 min.)
+1. Install MATE desktop: `sudo apt install ubuntu-mate-desktop` (takes ~ 45 min.)
     * [Release notes for Ubuntu MATE 20.04](https://ubuntu-mate.org/blog/ubuntu-mate-focal-fossa-release-notes/)
-1. When prompted, select `lightdm` instead of `gdm3` for Display Manager
+1. When prompted (~ 3 min. after start install), select `lightdm` instead of `gdm3` for Display Manager
 1. Wait for install to complete (total desktop install takes about 45 minutes)
 1. `sudo reboot`
 1. Install the Chromium browser: `sudo apt install chromium-browser`
@@ -78,7 +78,7 @@
         }
         ```
 
-## Configure Boot from USB Mass Storage Device (MSD)
+## Configure Boot from USB Mass Storage Device (MSD) (Beta...doesn't work :( )
 * [Reference](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md#usbmassstorageboot)
     * Scroll down to `USB Mass Storage` section
 ### Update the Bootloader
