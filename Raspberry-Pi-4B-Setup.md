@@ -25,7 +25,6 @@
 1. Follow the prompts to install the latest software updates (takes about 15 minutes)
 
 ## Install Raspberry Pi OS or Ubuntu 20.04 LTS w/Raspberry Pi Imager
-**UPDATE: DO NOT USE... OS installations always failed with crashes when using Raspberry Pi Imager... use Etcher instead**
 1. Install Raspberry Pi Imager from [raspberrypi.org/downloads](https://www.raspberrypi.org/downloads/)
     * [Raspberry Pi Imager for macOS](https://downloads.raspberrypi.org/imager/imager.dmg)
 1. Start Raspberry Pi Imager and Insert SD card
@@ -84,21 +83,21 @@
     * For example, 1.75 GHz can be achieved with:
         * `over_voltage=2`
         * `arm_freq=1750`
-        * Temperature at startup (w/heatsinks, no top on case (no fan)): ?
-        * Octane 2.0 score: ~ 8800
+        * ~~Temperature at startup (w/heatsinks, no top on case (no fan)): ?~~
+        * ~~Octane 2.0 score: ~ 8800~~
     * 1.9 GHz (Recommended based on analysis linked above...keeps power consumption < 10 W)
         * `over_voltage=4`
         * `arm_freq=1900`
-        * Temperature (w/heatsinks, no top on case (no fan)): 
-            * At startup: ~ 60 deg. C
-            * During CPU benchmarks: ~ 65 deg. C
+        * ~~Temperature (w/heatsinks, no top on case (no fan)): ~~
+            * ~~At startup: ~ 60 deg. C~~
+            * ~~During CPU benchmarks: ~ 65 deg. C~~
         * Octane 2.0 score: 10470
     * 2.0 GHz with:
         * `over_voltage=6`
         * `arm_freq=2000`
         * Temperature (w/heatsinks, no top on case (no fan))
-            * At startup: ~ 60 deg. C
-            * During stress (Octane): ~ 68 deg. C
+            * At startup: ~ 52 deg. C
+            * During stress (Octane): ~ 58 deg. C
         * Octane 2.0 score: 10987
 1. Raspberry Pi OS:
     1. Set the desired frequency and voltage in config.txt: `sudo nano /boot/config.txt`
